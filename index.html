@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F6B2B">
+<title>LuckCard · Your Lucky Christmas Bonus</title>
+<meta name="description" content="A lucky Christmas bonus from LuckCard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/sky.webp">
+<style>
+  :root {
+    --teal: #1F6B2B; --teal-deep: #0F3D16; --teal-ink: #0B2A10;
+    --aqua: #D7F24A; --aqua-soft: #F1FBC2; --silver: #FFF6D6; --frost: #FBFFF0; --gold: #F2C14E;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  body { font-family: 'Fredoka', system-ui, sans-serif; color: #fff; background: #1F6B2B; -webkit-tap-highlight-color: transparent; }
+
+  .bg { position: fixed; inset: 0; z-index: 0; background: #1F6B2B url("assets/sky.webp") center top / cover no-repeat; }
+  .snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .flake { position: absolute; top: -10px; border-radius: 50%; background: #fff; animation: fall linear infinite, sway ease-in-out infinite alternate; }
+  @keyframes fall { to { transform: translateY(110vh); } }
+  @keyframes sway { from { margin-left: -10px; } to { margin-left: 10px; } }
+
+  .page { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 18px; }
+
+  /* Header */
+  header { display: flex; justify-content: center; padding-top: calc(22px + env(safe-area-inset-top)); }
+  .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 18px; border-radius: 999px; background: rgba(11,42,16,.6); border: 1.5px solid rgba(242,193,78,.85); font-weight: 700; font-size: 16px; letter-spacing: .02em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .brand i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(180deg, #D7F24A, #7DBB1F); color: #0F3D16 !important; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 14px; color: #fff; }
+
+  /* Santa's sleigh */
+  .lane { position: absolute; left: 0; right: 0; top: 60px; height: 460px; z-index: 3; pointer-events: none; overflow: hidden; }
+  .hero { margin-top: 26px; }
+  .sleigh { position: absolute; top: 0; left: 0; width: 210px; animation: fly 13s linear infinite; pointer-events: auto; cursor: pointer; }
+  @keyframes fly {
+    0% { transform: translate(-230px, 380px) rotate(-20deg); opacity: 0; }
+    3% { opacity: 1; }
+    18% { transform: translate(calc(min(100vw, 480px) * 0.32 - 100px), 200px) rotate(-15deg); }
+    36% { transform: translate(calc(min(100vw, 480px) + 30px), -30px) rotate(-10deg); opacity: 1; }
+    37%, 100% { transform: translate(calc(min(100vw, 480px) + 30px), -30px) rotate(-10deg); opacity: 0; }
+  }
+
+  /* Hero */
+  .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hero h1 { margin: 0 -8px; }
+  .hero h1 img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+  .sub { margin: 0; max-width: 330px; font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--frost); text-shadow: 0 2px 10px rgba(10,40,10,.6); }
+  .countdown { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px; }
+  .cd-label { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--aqua-soft); }
+  .cd-tiles { display: flex; gap: 8px; }
+  .cd-tile { width: 60px; padding: 7px 0 6px; border-radius: 50% 50% 18px 18px / 30% 30% 18px 18px; background: linear-gradient(180deg, #2E8A3A, #165222); border: 2px solid var(--gold); display: flex; flex-direction: column; align-items: center; box-shadow: inset 0 2px 0 rgba(255,255,255,.25), 0 6px 14px rgba(10,40,10,.35); }
+  .cd-num { font-size: 24px; font-weight: 700; color: #FFF6D6; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .cd-unit { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--aqua); }
+  .cd-dates { font-size: 13px; font-weight: 700; color: var(--frost); opacity: .9; }
+
+  /* Gift */
+  .gift-zone { position: relative; margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
+  .gift-btn { position: relative; width: 100%; height: 300px; border: 0; padding: 0 0 12px; background: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; border-radius: 24px; }
+  .gift-btn::before { content: ""; position: absolute; left: 50%; bottom: 24px; width: 280px; height: 280px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,230,140,.6) 0%, rgba(215,242,74,.22) 45%, rgba(215,242,74,0) 70%); animation: halo 2.8s ease-in-out infinite; }
+  .gift-btn::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 58%; height: 30px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(8,30,8,.55) 0%, rgba(8,30,8,0) 70%); }
+  .gift-btn img { position: relative; z-index: 1; width: 220px; height: auto; transform-origin: 50% 95%; filter: drop-shadow(0 8px 12px rgba(8,30,8,.4)); }
+  .gift-btn:not(.open) img { animation: bob 3s ease-in-out infinite; }
+  .gift-btn.shake img { animation: shake .4s ease-in-out 3; }
+  .gift-btn.open img { width: 240px; animation: pop .6s cubic-bezier(.2,.9,.3,1.25) both; }
+  .gift-cta { margin-top: 4px; min-height: 50px; padding: 0 30px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #E9FF7A, #C3E02B); color: var(--teal-deep); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 #7DA012, 0 10px 18px rgba(8,30,8,.35); }
+  .gift-cta.locked { background: #FFF6D6; box-shadow: 0 5px 0 #C9B57A; color: #5B5A2E; cursor: default; }
+
+  /* Reveal card */
+  .reveal { position: relative; margin-top: 18px; width: 100%; border-radius: 24px; padding: 22px 20px 20px; text-align: center; color: var(--teal-ink); background: linear-gradient(180deg, #FFFDF2 0%, #F4FBD9 100%); border: 3px solid var(--gold); box-shadow: 0 20px 44px rgba(8,30,8,.45), inset 0 0 0 5px #FFFDF2, inset 0 0 0 6.5px rgba(31,107,43,.3); display: flex; flex-direction: column; align-items: center; gap: 6px; animation: rise .55s cubic-bezier(.2,.9,.3,1.2) both; }
+  .reveal .for { font-family: 'Great Vibes', cursive; font-size: 34px; line-height: 1; color: var(--teal); }
+  .reveal .big { font-size: 60px; font-weight: 700; line-height: 1; color: var(--teal); letter-spacing: -.02em; }
+  .reveal .big small { font-size: .5em; }
+  .reveal .kind { font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #B8860B; }
+  .reveal .what { margin: 4px 0 0; font-size: 15px; line-height: 1.45; font-weight: 700; color: #3A5A30; }
+  .reveal .what b { color: var(--teal-ink); }
+  .where { margin-top: 8px; width: 100%; padding: 10px 14px; border-radius: 14px; background: #EEF8CF; color: #4D6B33; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .where svg { width: 16px; height: 16px; color: var(--teal); vertical-align: -3px; margin-right: 4px; }
+  .where b { display: block; font-size: 17px; font-weight: 700; color: var(--teal-ink); }
+  .use-by { font-size: 13px; font-weight: 600; color: #5B6B33; }
+  .how-btn { margin-top: 10px; width: 100%; min-height: 50px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #2E8A3A, #1F6B2B); color: #fff; font: inherit; font-size: 17px; font-weight: 700; box-shadow: 0 4px 0 #0F3D16; cursor: pointer; }
+
+  /* How to */
+  .howto { margin-top: 26px; border-radius: 28px; padding: 22px 18px; background: rgba(11,42,16,.62); border: 2px dashed rgba(242,193,78,.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .howto h2 { margin: 0 0 4px; font-size: 24px; font-weight: 700; color: var(--gold); }
+  .howto .lead { margin: 0 0 16px; font-size: 15px; color: var(--aqua-soft); font-weight: 500; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--frost); }
+  .steps li b { color: #fff; }
+  .steps .n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--aqua); color: var(--teal-ink); font-weight: 700; box-shadow: 0 3px 0 #7DA012; display: flex; align-items: center; justify-content: center; }
+  .shot { margin: 8px 0 0 44px; border-radius: 16px; overflow: hidden; border: 3px solid var(--gold); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .good { margin-top: 16px; border-radius: 18px; padding: 12px 14px; background: #FFFDF2; color: var(--teal-ink); font-size: 14.5px; line-height: 1.55; font-weight: 500; }
+  .good ul { margin: 6px 0 0; padding-left: 18px; }
+
+  /* Land */
+  .land { position: relative; margin: 50px calc(50% - 50vw) 0; }
+  .ground-box { position: relative; max-width: 620px; margin: 0 auto; }
+  .ground-box > img.ground { display: block; width: 100%; height: auto; }
+  .snowman { position: absolute; left: 50%; bottom: 8%; width: 30%; transform: translateX(-50%); cursor: pointer; filter: drop-shadow(0 8px 8px rgba(60,80,40,.25)); }
+  .snowman img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: sway2 3.4s ease-in-out infinite; }
+  @keyframes sway2 { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+  .snowfield { padding: 0 18px calc(170px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #EEF3EA 0%, #F7FAF3 100%); margin-top: -2px; }
+  footer { max-width: 444px; margin: 0 auto; font-size: 12px; line-height: 1.6; text-align: center; color: #fff; background: var(--teal-deep); border-radius: 16px; padding: 12px 14px; }
+
+  /* Snowman guide */
+  .guide { position: fixed; z-index: 10; top: 0; left: 0; pointer-events: none; visibility: hidden; }
+  .guide-btn { pointer-events: auto; width: 76px; height: 98px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; display: flex; align-items: flex-end; justify-content: center; }
+  .guide.dragging .guide-btn { cursor: grabbing; }
+  .guide-btn .flip { display: block; transition: transform .35s ease; }
+  .guide.face-left .guide-btn .flip { transform: scaleX(-1); }
+  .guide-btn img { width: 74px; height: auto; display: block; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px rgba(8,30,8,.4)); }
+  .guide-btn img.pt { width: 105px; max-width: none; flex: none; }
+  .guide-btn .flip { flex: none; }
+  .guide-btn.hop img { animation: hop .6s ease-out; }
+  .bubble { pointer-events: auto; position: absolute; top: calc(100% + 10px); right: 0; width: max-content; max-width: min(250px, calc(100vw - 20px)); background: #FFFDF2; color: var(--teal-ink); border: 2.5px solid var(--gold); border-radius: 20px; text-align: left; padding: 12px 36px 12px 14px; font-size: 15px; font-weight: 600; line-height: 1.4; box-shadow: 0 8px 22px rgba(3,40,44,.3); transform-origin: 100% 0; animation: pop .35s cubic-bezier(.2,.9,.3,1.3) both; }
+  .bubble::after { content: ""; position: absolute; right: 26px; top: -9px; width: 14px; height: 14px; background: #FFFDF2; border-left: 2.5px solid var(--gold); border-top: 2.5px solid var(--gold); transform: rotate(45deg); }
+  .guide.on-left .bubble { right: auto; left: 0; transform-origin: 0 0; }
+  .guide.on-left .bubble::after { right: auto; left: 26px; }
+  .guide.b-above .bubble { top: auto; bottom: calc(100% + 10px); transform-origin: 100% 100%; }
+  .guide.b-above.on-left .bubble { transform-origin: 0 100%; }
+  .guide.b-above .bubble::after { top: auto; bottom: -9px; border: 0; border-right: 2.5px solid var(--gold); border-bottom: 2.5px solid var(--gold); }
+  .bubble-x { position: absolute; top: 0; right: 0; width: 36px; height: 36px; border: 0; background: none; color: #5B8487; font-size: 20px; cursor: pointer; }
+
+  .fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+  button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+
+  @keyframes halo { 0%,100% { opacity: .7; transform: translateX(-50%) scale(.94); } 50% { opacity: 1; transform: translateX(-50%) scale(1.05); } }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+  @keyframes shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-8deg) scale(1.03); } 40% { transform: rotate(8deg) scale(1.05); } 60% { transform: rotate(-6deg) scale(1.06); } 80% { transform: rotate(5deg) scale(1.07); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.6); } 60% { opacity: 1; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes hop { 40% { transform: translateY(-14px); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .snow, .lane { display: none; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<main class="page">
+  <header><div class="brand">LuckCard</div></header>
+
+  <div class="lane" aria-hidden="true"><img class="sleigh" id="sleigh" src="assets/sleigh.webp" alt=""></div>
+
+  <section class="hero">
+    <h1><img src="assets/headline.webp" width="1000" height="431" alt="Ho Ho Ho! Unwrap your lucky Christmas bonus"></h1>
+    <p class="sub">Santa packed a little luck just for you!</p>
+    <div class="countdown">
+      <div class="cd-label" id="cdLabel">Lucky bonus ends in</div>
+      <div class="cd-tiles" id="cdTiles" role="timer" aria-live="off">
+        <div class="cd-tile"><span class="cd-num" id="cdD">00</span><span class="cd-unit">Days</span></div>
+        <div class="cd-tile"><span class="cd-num" id="cdH">00</span><span class="cd-unit">Hours</span></div>
+        <div class="cd-tile"><span class="cd-num" id="cdM">00</span><span class="cd-unit">Mins</span></div>
+        <div class="cd-tile"><span class="cd-num" id="cdS">00</span><span class="cd-unit">Secs</span></div>
+      </div>
+      <div class="cd-dates">9 – 24 December 2026</div>
+    </div>
+  </section>
+
+  <section class="gift-zone" aria-label="Your lucky gift">
+    <button class="gift-btn" id="giftBtn" type="button" aria-label="Open your lucky gift"><img id="giftImg" src="assets/gift.webp" alt=""></button>
+    <button class="gift-cta" id="giftCta" type="button">Open my lucky gift</button>
+
+    <div class="reveal" id="reveal" hidden>
+      <div class="for">Lucky you!</div>
+      <div class="big">+5<small>%</small></div>
+      <div class="kind">Christmas Bonus</div>
+      <p class="what">Enjoy <b>5% more</b> (up to <b>5 points</b>) when one trade reaches <b>90 points or more</b>.</p>
+      <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Waiting in your coupons<b id="couponPath"></b></div>
+      <div class="use-by">Use it by 24 December, 11:59 PM</div>
+      <button class="how-btn" id="howBtn" type="button">Show me how</button>
+    </div>
+  </section>
+
+  <section class="howto" id="how-to">
+    <h2>How to use your lucky bonus</h2>
+    <p class="lead">Nothing to claim. It’s already in your coupons.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div>In LuckCard, tap <b>Home › Coupons</b> and find your Christmas coupon under <b>Available</b>.<div class="shot"><img src="assets/step1.webp" alt="LuckCard home screen with Coupons highlighted, then the Available tab" loading="lazy" width="720" height="720"></div></div></li>
+      <li><span class="n">2</span><div>Trade a gift card worth <b>90 points or more</b> in one go.<!-- STEP2_SHOT --></div></li>
+      <li><span class="n">3</span><div>Pick your <b>Christmas coupon</b> before you submit.<!-- STEP3_SHOT --></div></li>
+      <li><span class="n">4</span><div>Once the trade is <b>completed</b>, the bonus lands in your payout.</div></li>
+    </ol>
+    <div class="good"><b>Quick tips</b>
+      <ul>
+        <li>Use one coupon on each trade. Got more than one? Use them on different trades.</li>
+        <li>Your check-in coins still work alongside it.</li>
+        <li>The bonus ends on 24 December at 11:59 PM.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="land">
+    <div class="ground-box">
+      <img class="ground" src="assets/ground.webp" width="1200" height="512" alt="" aria-hidden="true">
+      <div class="snowman" id="snowman" aria-hidden="true"><img src="assets/snowman.webp" width="397" height="420" alt=""></div>
+    </div>
+    <div class="snowfield">
+      <footer><strong>Lucky Christmas Bonus: 9 – 24 December 2026.</strong> For selected LuckCard customers. 5% more, up to 5 points per trade, on one completed trade of 90 points or more. One coupon per trade. Unused coupons expire on 24 December, 11:59 PM.</footer>
+    </div>
+  </div>
+</main>
+
+<div class="guide" id="guide">
+  <button class="guide-btn" id="guideBtn" type="button" aria-label="Show Santa's message"><span class="flip"><img id="guideImg" src="assets/santa-wave.webp" alt=""></span></button>
+  <div class="bubble" id="bubble" role="status" hidden><span id="bubbleText"></span><button class="bubble-x" id="bubbleX" type="button" aria-label="Close message">×</button></div>
+</div>
+
+<script>
+  // ===== Edit here =====
+  const APP_NAME = 'LuckCard';
+  const COUPON_PATH = 'Home › Coupons';
+  const CAMPAIGN_START = '2026-12-09T00:00:00+01:00';   // Nigeria time
+  const CAMPAIGN_END   = '2026-12-24T23:59:59+01:00';
+  const GUIDE = {
+    hello:  { pose: 'wave',  text: 'Ho ho ho! I’ve got something lucky for you. Tap the gift!' },
+    nudge:  { pose: 'point', text: 'Go on, open your lucky gift!' },
+    opened: { pose: 'laugh', text: 'Lucky you! It’s waiting in ' + COUPON_PATH + '.' },
+    tips: [
+      { pose: 'gift',  text: 'Use it on one trade of 90 points or more before 24 Dec.' },
+      { pose: 'point', text: 'Psst… catch my reindeer when it flies past ✨' },
+      { pose: 'wave',  text: 'Your check-in coins work with it too!' },
+      { pose: 'point', text: 'Our snowman loves a snowball fight. Give him a tap!' }
+    ],
+    before: { pose: 'wave', text: 'Ho ho ho! Your lucky gift opens on 9 December.' },
+    ended:  { pose: 'wave', text: 'That’s a wrap! Thank you for trading with LuckCard.' }
+  };
+  const SNOWFLAKES = 36;
+  const SOUND_ON = true, SOUND_VOLUME = 0.7;
+  // =====================
+
+  const $ = id => document.getElementById(id);
+  const startMs = Date.parse(CAMPAIGN_START), endMs = Date.parse(CAMPAIGN_END);
+  const nowParam = new URLSearchParams(location.search).get('now');   // testing: ?now=2026-12-10T12:00:00%2B01:00
+  const offset = nowParam && !isNaN(Date.parse(nowParam)) ? Date.parse(nowParam) - Date.now() : 0;
+  const now = () => Date.now() + offset;
+  const phaseAt = t => t < startMs ? 'before' : (t <= endMs ? 'live' : 'ended');
+  let phase = phaseAt(now());
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('couponPath').textContent = COUPON_PATH;
+
+  // ----- Sound -----
+  let ac = null, master = null, noiseBuf = null;
+  function audio() {
+    if (!SOUND_ON) return null;
+    try {
+      if (!ac) {
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+        ac = new AC(); master = ac.createGain(); master.gain.value = SOUND_VOLUME; master.connect(ac.destination);
+        noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.6, ac.sampleRate);
+        const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const u = ac.createBufferSource(); u.buffer = ac.createBuffer(1, 1, 22050); u.connect(ac.destination); u.start(0);
+      }
+      if (ac.state !== 'running') ac.resume();
+      return ac;
+    } catch (e) { return null; }
+  }
+  function bell(freq, at, len, vol) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
+    o.type = 'sine'; o.frequency.value = freq; o2.type = 'sine'; o2.frequency.value = freq * 2.01; g2.gain.value = 0.25;
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master); o.start(at); o2.start(at); o.stop(at + len + 0.05); o2.stop(at + len + 0.05);
+  }
+  function playChime() {
+    if (!audio()) return;
+    const t = ac.currentTime + 0.02;
+    [1318.5, 1568, 1975.5, 2637, 3136].forEach((f, i) => bell(f, t + i * 0.08, 1.4, 0.2));
+    for (let i = 0; i < 6; i++) bell(2800 + Math.random() * 1600, t + 0.45 + i * 0.09, 0.5, 0.05);
+  }
+  function playPop(delayMs, big) {
+    if (!audio()) return;
+    const t = ac.currentTime + delayMs / 1000, n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    n.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.setValueAtTime(big ? 1600 : 1200, t); f.frequency.exponentialRampToValueAtTime(200, t + 0.25);
+    g.gain.setValueAtTime(big ? 0.45 : 0.3, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    n.connect(f); f.connect(g); g.connect(master); n.start(t); n.stop(t + 0.35);
+  }
+  const SFX = {};
+  [['santa', 'assets/santa-hohoho.mp3'], ['bells', 'assets/sleigh-bells.mp3'], ['snowball', 'assets/snowball.mp3']].forEach(([k, url]) => {
+    SFX[k] = { buf: null, ready: null, last: -1e9, file: fetch(url).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null) };
+  });
+  function load(s) { if (!s.ready) s.ready = s.file.then(ab => ab && new Promise((ok, no) => ac.decodeAudioData(ab.slice(0), ok, no))).then(b => { if (b) s.buf = b; return b; }).catch(() => null); return s.ready; }
+  function playFile(name, delayMs, vol, maxSecs, cooldownMs) {
+    const s = SFX[name]; if (!s || !audio()) return;
+    const t = performance.now(); if (cooldownMs && t - s.last < cooldownMs) return; s.last = t;
+    const at = ac.currentTime + (delayMs || 0) / 1000;
+    const go = buf => {
+      if (!buf) return;
+      const src = ac.createBufferSource(), g = ac.createGain(), st = Math.max(at, ac.currentTime);
+      src.buffer = buf; g.gain.value = vol; src.connect(g); g.connect(master);
+      if (maxSecs && maxSecs < buf.duration) { g.gain.setValueAtTime(vol, st + maxSecs - 0.3); g.gain.linearRampToValueAtTime(0.0001, st + maxSecs); src.start(st, 0, maxSecs); } else src.start(st);
+    };
+    s.buf ? go(s.buf) : load(s).then(b => { if (ac.state !== 'running') ac.resume(); go(b); });
+  }
+  function warmUp() { if (audio()) Object.values(SFX).forEach(load); }
+  ['touchstart', 'pointerdown', 'keydown'].forEach(ev => addEventListener(ev, warmUp, { passive: true, capture: true }));
+
+  // ----- Snowman guide -----
+  const guide = $('guide'), guideBtn = $('guideBtn'), guideImg = $('guideImg'), bubble = $('bubble'), bubbleText = $('bubbleText');
+  ['wave', 'laugh', 'gift'].forEach(p => { new Image().src = 'assets/santa-' + p + '.webp'; });
+  let hideT, tipI = 0, opened = false, guidePose = 'wave';
+  function say(m) {
+    guidePose = m.pose; if (m.pose === 'point') aimAtGift(); else { guideImg.classList.remove('pt'); guideImg.src = 'assets/santa-' + m.pose + '.webp'; }
+    bubbleText.textContent = m.text; bubble.hidden = false;
+    bubble.style.animation = 'none'; bubble.offsetHeight; bubble.style.animation = '';
+    guideBtn.classList.remove('hop'); guideBtn.offsetHeight; guideBtn.classList.add('hop');
+    clearTimeout(hideT); hideT = setTimeout(() => { bubble.hidden = true; }, 7000);
+  }
+  guideBtn.addEventListener('click', () => {
+    playFile('santa', 0, 0.8, 0, 4000);
+    if (phase !== 'live') return say(GUIDE[phase]);
+    if (!opened) return say(GUIDE.nudge);
+    say(GUIDE.tips[tipI++ % GUIDE.tips.length]);
+  });
+  $('bubbleX').addEventListener('click', () => { bubble.hidden = true; clearTimeout(hideT); });
+  // ----- Santa: flies in, can be dragged anywhere, faces the middle, and points at the gift -----
+  function moveTo(el, x, y) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    x = Math.max(0, Math.min(innerWidth - w, x)); y = Math.max(0, Math.min(innerHeight - h, y));
+    el.dataset.x = x; el.dataset.y = y; el.style.transform = `translate(${x}px, ${y}px)`;
+    const onLeft = x + w / 2 < innerWidth / 2;
+    el.classList.toggle('on-left', onLeft); el.classList.toggle('face-left', !onLeft);
+    el.classList.toggle('b-above', y + h / 2 > innerHeight * 0.55);
+    aimSoon();
+  }
+  function draggable(el, handle) {
+    let sx, sy, ox, oy, id = null, moved = false;
+    handle.addEventListener('pointerdown', e => {
+      id = e.pointerId; moved = false; sx = e.clientX; sy = e.clientY;
+      el.getAnimations().forEach(a => { if (a.id === 'flyin') a.cancel(); });
+      ox = +el.dataset.x || 0; oy = +el.dataset.y || 0;
+      handle.setPointerCapture(id);
+    });
+    handle.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true; el.classList.add('dragging'); moveTo(el, ox + dx, oy + dy);
+    });
+    const end = e => { if (e.pointerId !== id) return; id = null; el.classList.remove('dragging');
+      if (moved) { el.dataset.justDragged = '1'; setTimeout(() => delete el.dataset.justDragged, 50);
+        guidePose = 'point'; aimAtGift(); } };
+    handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+    handle.addEventListener('click', e => { if (el.dataset.justDragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  }
+  // When pointing, Santa swaps to the arm angle that best aims at the gift (body never tilts)
+  const ARMS = [[-32, 'up2'], [-10, 'up1'], [10, 'level'], [32, 'down1'], [999, 'down2']];
+  ARMS.forEach(([, n]) => { const i = new Image(); i.src = 'assets/santa-point-' + n + '.webp'; });
+  function aimAtGift() {
+    const gi = document.getElementById('giftImg');
+    if (guidePose !== 'point' || !gi) return;
+    const g = gi.getBoundingClientRect(), b = guideBtn.getBoundingClientRect();
+    const sx = b.left + b.width / 2, sy = b.top + b.height * 0.38;
+    const dx = Math.abs(g.left + g.width / 2 - sx), dy = (g.top + g.height * 0.5) - sy;
+    const deg = Math.atan2(dy, Math.max(dx, 1)) * 180 / Math.PI;
+    const src = 'assets/santa-point-' + ARMS.find(([lim]) => deg < lim)[1] + '.webp';
+    guideImg.classList.add('pt');
+    if (!guideImg.src.endsWith(src)) guideImg.src = src;
+  }
+  let aimRaf = 0;
+  function aimSoon() { if (!aimRaf) aimRaf = requestAnimationFrame(() => { aimRaf = 0; aimAtGift(); }); }
+  addEventListener('scroll', aimSoon, { passive: true });
+  addEventListener('resize', () => { if (guide.dataset.x != null) moveTo(guide, +guide.dataset.x, +guide.dataset.y); });
+  draggable(guide, guideBtn);
+  setTimeout(() => {
+    const pageRight = Math.min(innerWidth, (innerWidth + 480) / 2), tx = pageRight - guide.offsetWidth - 6, ty = 6;
+    moveTo(guide, tx, ty); guide.style.visibility = 'visible';
+    if (!reduceMotion) {
+      const a = guide.animate([
+        { transform: `translate(${innerWidth + 60}px, ${ty + 160}px) rotate(-18deg)` },
+        { transform: `translate(${tx + 70}px, ${ty - 30}px) rotate(10deg)`, offset: 0.6 },
+        { transform: `translate(${tx - 6}px, ${ty + 6}px) rotate(-4deg)`, offset: 0.85 },
+        { transform: `translate(${tx}px, ${ty}px) rotate(0deg)` }
+      ], { duration: 1500, easing: 'cubic-bezier(.25,.8,.35,1)' });
+      a.id = 'flyin';
+    }
+    setTimeout(() => say(phase === 'live' ? GUIDE.hello : GUIDE[phase]), reduceMotion ? 0 : 1500);
+  }, 900);
+  const nudgeT = setTimeout(() => { if (!opened && phase === 'live') say(GUIDE.nudge); }, 9000);
+
+  // ----- Gift -----
+  const giftBtn = $('giftBtn'), giftImg = $('giftImg'), giftCta = $('giftCta'), reveal = $('reveal');
+  new Image().src = 'assets/gift-open.webp';
+  function unwrap() {
+    if (phase !== 'live') {
+      say(GUIDE[phase]);
+      giftImg.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+      return;
+    }
+    if (opened) { reveal.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); return; }
+    opened = true; clearTimeout(nudgeT);
+    giftCta.hidden = true;
+    giftBtn.classList.add('shake');
+    playFile('bells', 0, 0.5, 1.6);
+    setTimeout(() => {
+      giftBtn.classList.remove('shake'); giftBtn.classList.add('open'); giftImg.src = 'assets/gift-open.webp';
+      giftBtn.setAttribute('aria-label', 'Your lucky gift');
+      if (navigator.vibrate) navigator.vibrate(30);
+      playChime(); celebrate(giftBtn);
+      setTimeout(() => {
+        reveal.hidden = false;
+        reveal.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        say(GUIDE.opened);
+      }, reduceMotion ? 0 : 700);
+    }, reduceMotion ? 0 : 1200);
+  }
+  giftBtn.addEventListener('click', unwrap);
+  giftCta.addEventListener('click', unwrap);
+  $('howBtn').addEventListener('click', () => $('how-to').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }));
+
+  // ----- Sparkles & fireworks -----
+  const fx = $('fx'), ctx = fx.getContext('2d');
+  let sparks = [], running = false;
+  const COLORS = ['#FFE27A', '#F2C14E', '#D7F24A', '#FFFFFF', '#9BE15D'];
+  function sizeFx() { const r = devicePixelRatio || 1; fx.width = innerWidth * r; fx.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+  addEventListener('resize', sizeFx); sizeFx();
+  function drawStar(x, y, r) { ctx.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * 0.35 : r * 1.6, a = Math.PI / 4 * i; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+  function burst(x, y, n, sp) {
+    for (let i = 0; i < n; i++) { const a = Math.PI * 2 * i / n + Math.random() * 0.3, v = sp * (0.55 + Math.random() * 0.6);
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: 0.009 + Math.random() * 0.01, size: 2 + Math.random() * 3, color: COLORS[Math.floor(Math.random() * COLORS.length)], star: Math.random() < 0.35 }); }
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }
+  function celebrate(el) {
+    if (reduceMotion) return;
+    const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
+    burst(cx, cy, 110, 8.5); playPop(0, true);
+    setTimeout(() => { burst(innerWidth * 0.25, cy - 160, 60, 6); playPop(0, false); }, 240);
+    setTimeout(() => { burst(innerWidth * 0.75, cy - 200, 60, 6); playPop(0, false); }, 460);
+  }
+
+  // Tap the reindeer's sleigh: a bouncy gold "Merry Christmas!" pops out with a burst of lucky coins and clovers
+  const MAGIC_TEXT = 'Merry Christmas!';
+  let magicOn = false, mT = 0, mBox = null, coins = [], clovers = [];
+  function stampFont(fs) { return `${fs}px 'Lilita One', 'Fredoka', system-ui, sans-serif`; }
+  if (document.fonts && document.fonts.load) document.fonts.load("40px 'Lilita One'").catch(() => {});
+  function clover(x, y, r, rot, color) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = color;
+    for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.arc(0, -r * 0.55, r * 0.5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  const reindeerEl = $('sleigh');
+  reindeerEl.addEventListener('click', () => {
+    playFile('bells', 0, 0.5, 2.9, 2900);
+    if (reduceMotion || magicOn) return;
+    const W = Math.min(innerWidth * 0.9, 420);
+    let fs = 64; ctx.font = stampFont(fs);
+    fs = Math.min(fs, Math.floor(fs * W / ctx.measureText(MAGIC_TEXT).width));
+    const r = reindeerEl.getBoundingClientRect();
+    mBox = { cx: innerWidth / 2, cy: Math.max(r.bottom + fs, innerHeight * 0.42), fs };
+    coins = []; clovers = [];
+    for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 6;
+      coins.push({ x: mBox.cx, y: mBox.cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: 6 + Math.random() * 5, spin: Math.random() * 6, life: 1 }); }
+    for (let i = 0; i < 34; i++) clovers.push({ x: mBox.cx + (Math.random() - 0.5) * W * 1.2, y: mBox.cy - 160 - Math.random() * 220, vy: 1 + Math.random() * 1.6, sw: Math.random() * 6, r: 5 + Math.random() * 6, rot: Math.random() * 6, color: Math.random() < 0.5 ? '#D7F24A' : '#7BD148', life: 1 });
+    mT = 0; magicOn = true;
+    playPop(0, true); setTimeout(() => playChime(), 120);
+    if (!running) { running = true; requestAnimationFrame(step); }
+  });
+  function stepMagic() {
+    const POP = 26, HOLD = 140, OUT = 22, END = POP + HOLD + OUT;
+    mT++;
+    if (mT > END + 40) { magicOn = false; return; }
+    const b = mBox, fs = b.fs;
+    // clovers drift down, coins burst out and spin
+    clovers.forEach(c => { c.y += c.vy; c.sw += 0.05; c.rot += 0.03; const a = Math.max(0, Math.min(1, (END + 30 - mT) / 30));
+      ctx.globalAlpha = a; clover(c.x + Math.sin(c.sw) * 14, c.y, c.r, c.rot, c.color); });
+    coins.forEach(c => { c.vx *= 0.985; c.vy += 0.18; c.x += c.vx; c.y += c.vy; c.spin += 0.25; c.life -= 0.012;
+      if (c.life <= 0) return; ctx.globalAlpha = c.life; const w = Math.abs(Math.cos(c.spin)) * c.r + 1;
+      const g = ctx.createLinearGradient(c.x - w, c.y - c.r, c.x + w, c.y + c.r); g.addColorStop(0, '#FFF3B0'); g.addColorStop(0.5, '#F2C14E'); g.addColorStop(1, '#B8860B');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(c.x, c.y, w, c.r, 0, 0, Math.PI * 2); ctx.fill(); });
+    ctx.globalAlpha = 1;
+    if (mT > END) return;
+    // the bouncy 3D stamp
+    let sc, a = 1, rot = 0;
+    if (mT <= POP) { const k = mT / POP; sc = 1 + Math.sin(k * Math.PI * 2.5) * Math.exp(-k * 4) * 0.6 - (1 - k) * Math.exp(-k * 8); rot = (1 - k) * -0.25 * Math.cos(k * 9); a = Math.min(1, k * 3); }
+    else if (mT <= POP + HOLD) { sc = 1 + Math.sin((mT - POP) * 0.08) * 0.025; }
+    else { const k = (mT - POP - HOLD) / OUT; sc = 1 + k * 0.18; a = 1 - k; }
+    sc = Math.max(0.05, sc);
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(b.cx, b.cy); ctx.rotate(rot); ctx.scale(sc, sc);
+    ctx.font = stampFont(fs); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    for (let i = 7; i >= 1; i--) { ctx.fillStyle = i > 4 ? '#0B2A10' : '#1F6B2B'; ctx.fillText(MAGIC_TEXT, 0, i * 1.3); }
+    ctx.strokeStyle = '#D7F24A'; ctx.lineWidth = Math.max(4, fs / 8); ctx.strokeText(MAGIC_TEXT, 0, 0);
+    ctx.strokeStyle = '#0F3D16'; ctx.lineWidth = Math.max(2, fs / 22); ctx.strokeText(MAGIC_TEXT, 0, 0);
+    const gr = ctx.createLinearGradient(0, -fs / 2, 0, fs / 2); gr.addColorStop(0, '#FFF6C8'); gr.addColorStop(0.45, '#FFD86B'); gr.addColorStop(1, '#E0A21E');
+    ctx.fillStyle = gr; ctx.fillText(MAGIC_TEXT, 0, 0);
+    ctx.globalAlpha = a * 0.55; ctx.fillStyle = '#FFFFFF'; ctx.fillText(MAGIC_TEXT, 0, -fs * 0.06); ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
+    // re-draw gold over the white highlight lower half for a glossy look
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(b.cx, b.cy); ctx.rotate(rot); ctx.scale(sc, sc); ctx.font = stampFont(fs); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.beginPath(); ctx.rect(-fs * 10, -fs * 0.05, fs * 20, fs); ctx.clip(); ctx.fillStyle = gr; ctx.fillText(MAGIC_TEXT, 0, 0); ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+  function step() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (magicOn) stepMagic();
+    sparks = sparks.filter(p => p.life > 0);
+    for (const p of sparks) {
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.06; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 12;
+      if (p.star) drawStar(p.x, p.y, p.size); else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    if (sparks.length || magicOn) requestAnimationFrame(step); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  // Tap the snowman: he throws a snowball that bursts into snow
+  const snowmanEl = $('snowman');
+  let throwing = false;
+  snowmanEl.addEventListener('click', () => {
+    snowmanEl.firstElementChild.animate([{ rotate: '0deg' }, { rotate: '-10deg' }, { rotate: '6deg' }, { rotate: '0deg' }], { duration: 450, easing: 'ease-out' });
+    if (throwing) return; throwing = true;
+    const r = snowmanEl.getBoundingClientRect(), x0 = r.left + r.width * 0.18, y0 = r.top + r.height * 0.28;
+    const x1 = innerWidth * (0.25 + Math.random() * 0.5), y1 = Math.max(90, r.top - 200 - Math.random() * 120);
+    const ball = document.createElement('div');
+    ball.style.cssText = `position:fixed;left:0;top:0;width:26px;height:26px;border-radius:50%;z-index:31;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff 0%,#F2F6F8 55%,#C9D6DE 100%);box-shadow:0 3px 6px rgba(0,0,0,.25)`;
+    document.body.appendChild(ball);
+    setTimeout(() => playFile('snowball', 0, 0.8), 380);
+    const anim = ball.animate([
+      { transform: `translate(${x0 - 13}px, ${y0 - 13}px) scale(.8)` },
+      { transform: `translate(${(x0 + x1) / 2 - 13}px, ${Math.min(y0, y1) - 120}px) scale(1.15)`, offset: 0.5 },
+      { transform: `translate(${x1 - 13}px, ${y1 - 13}px) scale(1)` }
+    ], { duration: reduceMotion ? 0 : 420, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards' });
+    anim.onfinish = () => {
+      ball.remove(); throwing = false;
+      if (reduceMotion) return;
+      for (let i = 0; i < 34; i++) { const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 4;
+        sparks.push({ x: x1, y: y1, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, decay: 0.02 + Math.random() * 0.02, size: 1.5 + Math.random() * 3, color: '#FFFFFF', star: false }); }
+      if (!running) { running = true; requestAnimationFrame(step); }
+    };
+  });
+
+  // ----- Countdown -----
+  const pad = n => String(n).padStart(2, '0');
+  function applyPhase() {
+    $('cdLabel').textContent = phase === 'before' ? 'Lucky gift opens in' : phase === 'live' ? 'Lucky bonus ends in' : 'The lucky bonus has ended';
+    $('cdTiles').hidden = phase === 'ended';
+    giftCta.textContent = phase === 'live' ? 'Open my lucky gift' : phase === 'before' ? 'Opens 9 Dec' : 'Bonus ended';
+    giftCta.classList.toggle('locked', phase !== 'live');
+  }
+  function tick() {
+    const t = now(), p = phaseAt(t);
+    if (p !== phase) { phase = p; applyPhase(); }
+    if (phase === 'ended') return;
+    let left = Math.max(0, Math.floor(((phase === 'before' ? startMs : endMs) - t) / 1000));
+    $('cdD').textContent = pad(Math.floor(left / 86400)); left %= 86400;
+    $('cdH').textContent = pad(Math.floor(left / 3600)); left %= 3600;
+    $('cdM').textContent = pad(Math.floor(left / 60)); $('cdS').textContent = pad(left % 60);
+  }
+  applyPhase(); tick(); setInterval(tick, 1000);
+
+  // ----- Snow -----
+  if (!reduceMotion) {
+    const snow = $('snow');
+    for (let i = 0; i < SNOWFLAKES; i++) {
+      const f = document.createElement('div'), size = 2 + Math.random() * 4.5, fall = 9 + Math.random() * 10, sway = 2.5 + Math.random() * 3, delay = -Math.random() * fall;
+      f.className = 'flake';
+      f.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;opacity:${0.45 + Math.random() * 0.5};animation-duration:${fall}s,${sway}s;animation-delay:${delay}s,${delay}s`;
+      snow.appendChild(f);
+    }
+  }
+</script>
+</body>
+</html>
