@@ -98,13 +98,14 @@
   .good ul { margin: 6px 0 0; padding-left: 18px; }
 
   /* Land */
-  .land { position: relative; margin: 50px calc(50% - 50vw) 0; }
+  .land { position: relative; margin: 50px calc(50% - 50vw) 0; isolation: isolate; }
+  .land::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: calc(min(100vw, 620px) * 0.4308 - 160px); background: url("assets/snow-bank.webp") center top / auto 300px repeat-x, linear-gradient(180deg, transparent 290px, #A09F99 290px); }
   .ground-box { position: relative; max-width: 620px; margin: 0 auto; }
   .ground-box > img.ground { display: block; width: 100%; height: auto; }
   .snowman { position: absolute; left: 50%; bottom: 8%; width: 30%; transform: translateX(-50%); cursor: pointer; filter: drop-shadow(0 8px 8px rgba(60,80,40,.25)); }
   .snowman img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: sway2 3.4s ease-in-out infinite; }
   @keyframes sway2 { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
-  .snowfield { padding: 0 18px calc(170px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #EEF3EA 0%, #F7FAF3 100%); margin-top: -2px; }
+  .snowfield { padding: 14px 18px calc(28px + env(safe-area-inset-bottom)); }
   footer { max-width: 444px; margin: 0 auto; font-size: 12px; line-height: 1.6; text-align: center; color: #fff; background: var(--teal-deep); border-radius: 16px; padding: 12px 14px; }
 
   /* Snowman guide */
@@ -160,7 +161,7 @@
         <div class="cd-tile"><span class="cd-num" id="cdM">00</span><span class="cd-unit">Mins</span></div>
         <div class="cd-tile"><span class="cd-num" id="cdS">00</span><span class="cd-unit">Secs</span></div>
       </div>
-      <div class="cd-dates">9 – 24 December 2026</div>
+      <div class="cd-dates">11 – 24 December 2026</div>
     </div>
   </section>
 
@@ -203,7 +204,7 @@
       <div class="snowman" id="snowman" aria-hidden="true"><img src="assets/snowman.webp" width="397" height="420" alt=""></div>
     </div>
     <div class="snowfield">
-      <footer><strong>Lucky Christmas Bonus: 9 – 24 December 2026.</strong> For selected LuckCard customers. 5% more, up to 5 points per trade, on one completed trade of 90 points or more. One coupon per trade. Unused coupons expire on 24 December, 11:59 PM.</footer>
+      <footer><strong>Lucky Christmas Bonus: 11 – 24 December 2026.</strong> For selected LuckCard customers. 5% more, up to 5 points per trade, on one completed trade of 90 points or more. One coupon per trade. Unused coupons expire on 24 December, 11:59 PM.</footer>
     </div>
   </div>
 </main>
@@ -217,7 +218,7 @@
   // ===== Edit here =====
   const APP_NAME = 'LuckCard';
   const COUPON_PATH = 'Home › Coupons';
-  const CAMPAIGN_START = '2026-12-09T00:00:00+01:00';   // Nigeria time
+  const CAMPAIGN_START = '2026-12-11T00:00:00+01:00';   // Nigeria time
   const CAMPAIGN_END   = '2026-12-24T23:59:59+01:00';
   const GUIDE = {
     hello:  { pose: 'wave',  text: 'Ho ho ho! I’ve got something lucky for you. Tap the gift!' },
@@ -229,7 +230,7 @@
       { pose: 'wave',  text: 'Your check-in coins work with it too!' },
       { pose: 'point', text: 'Our snowman loves a snowball fight. Give him a tap!' }
     ],
-    before: { pose: 'wave', text: 'Ho ho ho! Your lucky gift opens on 9 December.' },
+    before: { pose: 'wave', text: 'Ho ho ho! Your lucky gift opens on 11 December.' },
     ended:  { pose: 'wave', text: 'That’s a wrap! Thank you for trading with LuckCard.' }
   };
   const SNOWFLAKES = 36;
